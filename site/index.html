@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Compare Lab · Cloudinary Video Player v4 and v5</title>
+  <link rel="stylesheet" href="assets/lab.css">
+  <script type="module" src="assets/lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage-heading">Skip to the players</a>
+  <div class="app" id="app" data-sidebar="open">
+    <header class="titlebar">
+      <button class="icon-btn" id="sidebar-toggle" type="button" data-icon="list" aria-controls="sidebar" aria-expanded="true" aria-label="Scenarios" title="Scenarios"></button>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">v4<span>⇄</span>v5</span> Compare Lab</p>
+      <p class="command" id="command"></p>
+      <div class="title-actions">
+        <label class="field-inline" for="v4-version"><span class="swatch" data-side="v4" aria-hidden="true"></span>v4</label>
+        <select class="select mono" id="v4-version"></select>
+        <button class="btn" id="copy-link" type="button" data-icon="link"><span class="label-wide">Copy link</span></button>
+        <button class="icon-btn" id="shortcuts-open" type="button" data-icon="keyboard" aria-label="Keyboard shortcuts" aria-keyshortcuts="?" title="Keyboard shortcuts (?)"></button>
+      </div>
+    </header>
+
+    <aside class="sidebar panel" id="sidebar" aria-labelledby="sidebar-heading">
+      <div class="panel-head">
+        <h2 id="sidebar-heading">Scenarios</h2>
+        <span class="count mono" id="scenario-count"></span>
+      </div>
+      <div class="filter">
+        <label class="visually-hidden" for="filter">Filter scenarios</label>
+        <input class="input" id="filter" type="search" placeholder="Filter, for example hls  ( / )" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      </div>
+      <nav class="scenario-list" id="scenario-list" aria-label="Scenarios">
+        <p class="empty">Loading the scenarios…</p>
+      </nav>
+      <p class="empty" id="no-match" hidden>No scenario matches the filter.</p>
+    </aside>
+
+    <main class="main">
+      <section class="editor panel" aria-labelledby="stage-heading">
+        <div class="editor-head">
+          <p class="crumbs" id="crumbs"></p>
+          <div class="heading-row">
+            <h1 id="stage-heading" tabindex="-1">Compare Lab</h1>
+            <span class="tag" id="edited-tag" hidden>Edited</span>
+            <span class="tag" id="full-tag" hidden title="Both sides load player-full.min.js">Full build</span>
+          </div>
+          <p class="desc" id="desc"></p>
+        </div>
+
+        <div class="stage-area">
+          <div class="stage" id="stage" data-view="side" style="--wipe: 50%">
+            <div class="side-head" data-side="v4">
+              <span class="swatch" data-side="v4" aria-hidden="true"></span>
+              <span class="side-name">v4</span>
+              <span class="side-ver mono" id="ver-v4"></span>
+              <span class="state" id="state-v4" data-state="loading"></span>
+              <a class="icon-btn side-open" id="open-v4" data-icon="external" target="_blank" rel="noopener" aria-label="Open the v4 player alone in a new tab" title="Open alone"></a>
+            </div>
+            <div class="screen" data-side="v4">
+              <iframe id="frame-v4" title="v4 player" sandbox="allow-scripts allow-popups allow-presentation" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+            </div>
+            <div class="side-head" data-side="v5">
+              <span class="swatch" data-side="v5" aria-hidden="true"></span>
+              <span class="side-name">v5</span>
+              <span class="side-ver mono" id="ver-v5"></span>
+              <span class="state" id="state-v5" data-state="loading"></span>
+              <a class="icon-btn side-open" id="open-v5" data-icon="external" target="_blank" rel="noopener" aria-label="Open the v5 player alone in a new tab" title="Open alone"></a>
+            </div>
+            <div class="screen" data-side="v5">
+              <iframe id="frame-v5" title="v5 player" sandbox="allow-scripts allow-popups allow-presentation" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+            </div>
+            <div class="wipe-line" aria-hidden="true"></div>
+            <div class="wipe-control">
+              <label class="visually-hidden" for="wipe">Wipe divider: v4 on the left, v5 on the right</label>
+              <input id="wipe" type="range" min="0" max="100" step="1" value="50">
+            </div>
+          </div>
+        </div>
+
+        <div class="transport" role="group" aria-label="Both players">
+          <button class="btn btn-primary" id="play" type="button" data-icon="play" aria-keyshortcuts="Space K"><span id="play-label">Play</span></button>
+          <output class="clock mono" id="clock" aria-label="Position">0:00.0 / 0:00.0</output>
+          <input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek both players">
+          <label class="field-inline" for="rate">Speed</label>
+          <select class="select mono" id="rate">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <button class="icon-btn" id="mute" type="button" data-icon="muted" aria-pressed="true" aria-label="Mute both" aria-keyshortcuts="M" title="Mute both (M)"></button>
+          <span class="divider" aria-hidden="true"></span>
+          <label class="switch" title="Mirror play, pause, seek and speed between the players (S)">
+            <input id="sync" type="checkbox" role="switch" checked aria-keyshortcuts="S">
+            <span>Sync</span>
+          </label>
+          <output class="drift mono" id="drift" title="Position of v5 minus position of v4">Δ —</output>
+          <span class="divider" aria-hidden="true"></span>
+          <fieldset class="segmented">
+            <legend class="visually-hidden">View</legend>
+            <label title="Side by side (1)"><input type="radio" name="view" value="side" checked><span data-icon="side"><span class="visually-hidden">Side by side</span></span></label>
+            <label title="Wipe (2)"><input type="radio" name="view" value="wipe"><span data-icon="wipe"><span class="visually-hidden">Wipe</span></span></label>
+            <label title="Stacked (3)"><input type="radio" name="view" value="stack"><span data-icon="stack"><span class="visually-hidden">Stacked</span></span></label>
+          </fieldset>
+          <button class="icon-btn" id="rerun" type="button" data-icon="rerun" aria-label="Run both again" aria-keyshortcuts="R" title="Run both again (R)"></button>
+        </div>
+      </section>
+
+      <section class="inspector panel" aria-label="Inspector">
+        <div class="panel-tabs">
+          <div role="tablist" aria-label="Inspector">
+            <button role="tab" type="button" id="tab-events" aria-controls="panel-events" aria-selected="true">Events <span class="badge mono" id="badge-events">0</span></button>
+            <button role="tab" type="button" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" tabindex="-1">Metrics</button>
+            <button role="tab" type="button" id="tab-config" aria-controls="panel-config" aria-selected="false" tabindex="-1">Config</button>
+            <button role="tab" type="button" id="tab-console" aria-controls="panel-console" aria-selected="false" tabindex="-1">Console <span class="badge mono" id="badge-console">0</span></button>
+          </div>
+          <div class="panel-actions">
+            <label class="check" id="diff-only-field"><input type="checkbox" id="diff-only"> Only differences</label>
+            <button class="btn btn-small" type="button" id="console-clear" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" tabindex="0">
+          <div class="lanes" id="lanes"></div>
+          <table class="grid" id="events-table">
+            <caption class="visually-hidden">Events of each player: count and first time after the run started</caption>
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Source</th>
+                <th scope="col" class="num"><span class="swatch" data-side="v4" aria-hidden="true"></span>v4 count</th>
+                <th scope="col" class="num">v4 first</th>
+                <th scope="col" class="num"><span class="swatch" data-side="v5" aria-hidden="true"></span>v5 count</th>
+                <th scope="col" class="num">v5 first</th>
+                <th scope="col">Difference</th>
+              </tr>
+            </thead>
+            <tbody id="events-body"></tbody>
+          </table>
+          <p class="empty" id="events-empty">No events yet.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-metrics" aria-labelledby="tab-metrics" tabindex="0" hidden>
+          <table class="grid">
+            <caption class="visually-hidden">Metrics of each player and the difference</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col" class="num"><span class="swatch" data-side="v4" aria-hidden="true"></span>v4</th>
+                <th scope="col" class="num"><span class="swatch" data-side="v5" aria-hidden="true"></span>v5</th>
+                <th scope="col" class="num">v5 − v4</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-body"></tbody>
+          </table>
+          <details class="files" id="files">
+            <summary>Player files</summary>
+            <div class="files-grid" id="files-grid"></div>
+          </details>
+        </div>
+
+        <div class="tabpanel config" role="tabpanel" id="panel-config" aria-labelledby="tab-config" hidden>
+          <div class="config-editor">
+            <label class="visually-hidden" for="config-text">Configuration, JSON</label>
+            <textarea class="input mono" id="config-text" spellcheck="false" autocomplete="off" aria-describedby="config-help config-errors" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
+          </div>
+          <div class="config-side">
+            <p id="config-help">JSON only. Fields: <code>cloudName</code>, <code>playerOptions</code>, <code>source</code> or <code>playlist</code>, <code>sourceOptions</code>, <code>playlistOptions</code>, <code>fullBuild</code>. Both players get the same configuration.</p>
+            <div id="config-errors" class="config-errors" aria-live="polite"></div>
+            <div class="button-row">
+              <button class="btn btn-primary" id="config-run" type="button" data-icon="play">Run <kbd>⌘↵</kbd></button>
+              <button class="btn" id="config-format" type="button">Format</button>
+              <button class="btn" id="config-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-console" aria-labelledby="tab-console" tabindex="0" hidden>
+          <ol class="console mono" id="console-list"></ol>
+          <p class="empty" id="console-empty">No errors or warnings.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <button class="status-item" id="status-problems" type="button"></button>
+      <span class="status-item" id="status-run"></span>
+      <span class="status-spacer"></span>
+      <span class="status-item" id="status-v4"></span>
+      <a class="status-item" id="status-v5" target="_blank" rel="noopener"></a>
+      <span class="status-item status-wide" id="status-built"></span>
+    </footer>
+  </div>
+
+  <dialog class="dialog panel" id="shortcuts" aria-labelledby="shortcuts-heading">
+    <div class="dialog-head">
+      <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+      <button class="icon-btn" type="button" id="shortcuts-close" data-icon="close" aria-label="Close"></button>
+    </div>
+    <table class="grid keys">
+      <caption class="visually-hidden">Keys and actions</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>Space</kbd> or <kbd>K</kbd></th><td>Play or pause both</td></tr>
+        <tr><th scope="row"><kbd>←</kbd> <kbd>→</kbd></th><td>Seek both 5 s back or forward</td></tr>
+        <tr><th scope="row"><kbd>M</kbd></th><td>Mute or unmute both</td></tr>
+        <tr><th scope="row"><kbd>S</kbd></th><td>Sync on or off</td></tr>
+        <tr><th scope="row"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></th><td>Side by side, wipe, stacked</td></tr>
+        <tr><th scope="row"><kbd>R</kbd></th><td>Run both again</td></tr>
+        <tr><th scope="row"><kbd>[</kbd> <kbd>]</kbd></th><td>Previous or next scenario</td></tr>
+        <tr><th scope="row"><kbd>/</kbd></th><td>Filter the scenarios</td></tr>
+        <tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>Move in the scenario list</td></tr>
+        <tr><th scope="row"><kbd>⌘</kbd> <kbd>↵</kbd></th><td>Run the edited configuration</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Show this list</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Keys pressed inside a player go to that player only.</p>
+  </dialog>
+
+  <p class="visually-hidden" id="announcer" aria-live="polite"></p>
+  <noscript><p class="noscript">The lab needs JavaScript.</p></noscript>
+</body>
+</html>

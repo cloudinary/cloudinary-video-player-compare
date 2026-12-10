@@ -1,0 +1,77 @@
+name: Build and deploy
+
+# Rebuilds the lab with a v5 ref of the player repo built from source. v4 comes from the npm CDN.
+# Nothing built is committed.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      v5_ref:
+        description: Branch, tag or commit of the player repo to build as v5
+        required: true
+        default: VIDEO-21423-v5-features
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PLAYER_REPO: cloudinary/cloudinary-video-player
+  V5_REF: ${{ inputs.v5_ref || 'VIDEO-21423-v5-features' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check out the v5 source
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PLAYER_REPO }}
+          ref: ${{ env.V5_REF }}
+          path: player-v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: player-v5/.nvmrc
+          cache: npm
+          cache-dependency-path: player-v5/package-lock.json
+
+      - name: Build v5
+        working-directory: player-v5
+        run: npm ci --ignore-scripts && npm run build
+
+      - name: Assemble the site
+        run: >-
+          node scripts/build.mjs
+          --v5-dist player-v5/dist --v5-repo player-v5 --v5-ref "$V5_REF"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

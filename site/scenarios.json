@@ -1,0 +1,356 @@
+{
+  "groups": [
+    "Basics",
+    "Look and controls",
+    "Streaming",
+    "Text tracks and seek bar",
+    "Transformations and poster",
+    "Playlist and recommendations",
+    "Ads and shoppable",
+    "Analytics"
+  ],
+  "scenarios": [
+    {
+      "id": "basic",
+      "group": "Basics",
+      "title": "Basic player",
+      "description": "The smallest setup: a cloud name and a public ID.",
+      "config": { "cloudName": "demo", "playerOptions": {}, "source": "sea_turtle", "sourceOptions": {} }
+    },
+    {
+      "id": "video-info",
+      "group": "Basics",
+      "title": "Title and subtitle",
+      "description": "The title and subtitle come from the source's info option.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "snow_horses",
+        "sourceOptions": { "info": { "title": "Snow horses", "subtitle": "A movie about horses" } }
+      }
+    },
+    {
+      "id": "raw-url",
+      "group": "Basics",
+      "title": "Video URL",
+      "description": "A full delivery URL instead of a public ID.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "https://res.cloudinary.com/demo/video/upload/sea_turtle.mp4",
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "missing-asset",
+      "group": "Basics",
+      "title": "Missing asset",
+      "description": "A public ID that does not exist: each player shows its error.",
+      "config": { "cloudName": "demo", "playerOptions": {}, "source": "cld-vp-example-no-such-asset", "sourceOptions": {} }
+    },
+    {
+      "id": "light-skin",
+      "group": "Look and controls",
+      "title": "Light skin",
+      "description": "The light skin with the default colors.",
+      "config": { "cloudName": "demo", "playerOptions": { "skin": "light" }, "source": "sea_turtle", "sourceOptions": {} }
+    },
+    {
+      "id": "colors",
+      "group": "Look and controls",
+      "title": "Custom colors",
+      "description": "A dark blue base and an amber accent.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "colors": { "base": "#0a1530", "accent": "#ffb000" } },
+        "source": "sea_turtle",
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "font",
+      "group": "Look and controls",
+      "title": "Custom font",
+      "description": "The fontFace option with a title to show it.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "fontFace": "Georgia" },
+        "source": "sea_turtle",
+        "sourceOptions": { "info": { "title": "Sea turtle", "subtitle": "In Georgia" } }
+      }
+    },
+    {
+      "id": "logo",
+      "group": "Look and controls",
+      "title": "Custom logo",
+      "description": "A logo in the control bar that links to a page.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {
+          "logoImageUrl": "https://res.cloudinary.com/demo/image/upload/c_scale,w_100/cloudinary_logo.png",
+          "logoOnclickUrl": "https://cloudinary.com"
+        },
+        "source": "sea_turtle",
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "all-controls",
+      "group": "Look and controls",
+      "title": "Every control",
+      "description": "Jump buttons, picture-in-picture, speed and the quality menu (HLS).",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "showJumpControls": true, "pictureInPictureToggle": true, "playbackRates": [0.5, 1, 1.5, 2] },
+        "source": "sea_turtle",
+        "sourceOptions": { "sourceTypes": ["hls"] }
+      }
+    },
+    {
+      "id": "big-play-init",
+      "group": "Look and controls",
+      "title": "Big play button until the start",
+      "description": "bigPlayButton \"init\": the big button shows only before the first play.",
+      "config": { "cloudName": "demo", "playerOptions": { "bigPlayButton": "init" }, "source": "sea_turtle", "sourceOptions": {} }
+    },
+    {
+      "id": "download",
+      "group": "Look and controls",
+      "title": "Download button",
+      "description": "A button that downloads the video.",
+      "config": { "cloudName": "demo", "playerOptions": { "download": true }, "source": "sea_turtle", "sourceOptions": {} }
+    },
+    {
+      "id": "hls",
+      "group": "Streaming",
+      "title": "HLS",
+      "description": "Adaptive streaming with HLS and the automatic streaming profile.",
+      "config": { "cloudName": "demo", "playerOptions": {}, "source": "sea_turtle", "sourceOptions": { "sourceTypes": ["hls"] } }
+    },
+    {
+      "id": "dash",
+      "group": "Streaming",
+      "title": "MPEG-DASH",
+      "description": "Adaptive streaming with MPEG-DASH; the full build.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "sea_turtle",
+        "sourceOptions": { "sourceTypes": ["dash"] },
+        "fullBuild": true
+      }
+    },
+    {
+      "id": "abr-fast-start",
+      "group": "Streaming",
+      "title": "Fast start (ABR strategy)",
+      "description": "HLS that starts at a low quality and steps up.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "adaptiveStreaming": { "strategy": "fastStart" } },
+        "source": "sea_turtle",
+        "sourceOptions": { "sourceTypes": ["hls"] }
+      }
+    },
+    {
+      "id": "captions",
+      "group": "Text tracks and seek bar",
+      "title": "Captions from a VTT file",
+      "description": "English captions on by default.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "video-player/stubhub",
+        "sourceOptions": {
+          "textTracks": {
+            "captions": {
+              "label": "English captions",
+              "language": "en",
+              "default": true,
+              "url": "https://res.cloudinary.com/demo/raw/upload/v1636972013/video-player/vtt/Meetup_english.vtt"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chapters",
+      "group": "Text tracks and seek bar",
+      "title": "Chapters",
+      "description": "Chapters as seconds and titles: seek bar segments and the chapters menu.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "chaptersButton": true },
+        "source": "elephants",
+        "sourceOptions": { "chapters": { "0": "The herd", "15": "At the water", "35": "Moving on" } }
+      }
+    },
+    {
+      "id": "seek-thumbnails",
+      "group": "Text tracks and seek bar",
+      "title": "Seek thumbnails",
+      "description": "The seek bar preview shows the frame under the pointer.",
+      "config": { "cloudName": "demo", "playerOptions": { "seekThumbnails": true }, "source": "elephants", "sourceOptions": {} }
+    },
+    {
+      "id": "highlights-graph",
+      "group": "Text tracks and seek bar",
+      "title": "AI highlights graph",
+      "description": "The highlights graph behind the seek bar on hover.",
+      "config": { "cloudName": "demo", "playerOptions": { "aiHighlightsGraph": true }, "source": "elephants", "sourceOptions": {} }
+    },
+    {
+      "id": "transformations",
+      "group": "Transformations and poster",
+      "title": "Transformations",
+      "description": "Width limit, blur and no saturation on the delivered video.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": {
+          "publicId": "snow_horses",
+          "transformation": [{ "width": 400, "crop": "limit" }, { "effect": "blur:500" }, { "effect": "saturation:-100" }]
+        },
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "poster",
+      "group": "Transformations and poster",
+      "title": "Poster transformation",
+      "description": "A blurred poster from posterOptions.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "posterOptions": { "transformation": { "effect": "blur:300" } } },
+        "source": "snow_horses",
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "playlist",
+      "group": "Playlist and recommendations",
+      "title": "Playlist",
+      "description": "Three videos with auto-advance, repeat and the next-up card 5 s before the end.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "playlist": ["sea_turtle", "dog", "snow_horses"],
+        "playlistOptions": { "autoAdvance": 0, "repeat": true, "presentUpcoming": 5 },
+        "sourceOptions": {}
+      }
+    },
+    {
+      "id": "recommendations",
+      "group": "Playlist and recommendations",
+      "title": "Recommendations",
+      "description": "Recommended videos at the end of the video.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": { "autoShowRecommendations": true },
+        "source": "surf_competition",
+        "sourceOptions": {
+          "info": { "title": "Surf competition", "subtitle": "A movie about a surf competition" },
+          "recommendations": [
+            { "publicId": "finish_line", "info": { "title": "Finish line", "subtitle": "A short video of a finish line" } },
+            { "publicId": "sea_turtle", "info": { "title": "Sea turtle" } },
+            { "publicId": "dog", "info": { "title": "Dog" } },
+            { "publicId": "snow_horses", "info": { "title": "Snow horses" } }
+          ]
+        }
+      }
+    },
+    {
+      "id": "source-switcher",
+      "group": "Playlist and recommendations",
+      "title": "Source switcher",
+      "description": "A menu that switches between three videos.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "sea_turtle",
+        "sourceOptions": {
+          "videoSources": [
+            { "publicId": "sea_turtle", "label": "Sea turtle" },
+            { "publicId": "dog", "label": "Dog" },
+            { "publicId": "snow_horses", "label": "Horses" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ads",
+      "group": "Ads and shoppable",
+      "title": "Ads (Google IMA)",
+      "description": "A pre-roll, a mid-roll at 15 s and a post-roll from Google's sample tag; the full build.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {
+          "ads": {
+            "adTagUrl": "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/vmap_ad_samples&sz=640x480&cust_params=sample_ar%3Dpremidpost&ciu_szs=300x250&gdfp_req=1&ad_rule=1&output=vmap&unviewed_position_start=1&env=vp&cmsid=496&vid=short_onecue&correlator="
+          }
+        },
+        "source": "elephants",
+        "sourceOptions": {},
+        "fullBuild": true
+      }
+    },
+    {
+      "id": "shoppable",
+      "group": "Ads and shoppable",
+      "title": "Shoppable video",
+      "description": "A product bar that opens on play, with hotspots and hover actions.",
+      "config": {
+        "cloudName": "demo",
+        "playerOptions": {},
+        "source": "snow_horses",
+        "sourceOptions": {
+          "info": { "title": "Shoppable video", "description": "Browse products shown in the video." },
+          "shoppable": {
+            "startState": "openOnPlay",
+            "autoClose": 2,
+            "showPostPlayOverlay": true,
+            "bannerMsg": "START SHOPPING",
+            "width": "20%",
+            "transformation": { "crop": "fill", "aspect_ratio": "1" },
+            "products": [
+              {
+                "productId": 1,
+                "productName": "Bell pepper",
+                "startTime": 0,
+                "endTime": 2,
+                "publicId": "docs/pepper",
+                "hotspots": [{ "time": "00:02", "x": "80%", "y": "30%", "tooltipPosition": "bottom", "clickUrl": "https://www.example.net/product-one" }],
+                "onHover": { "action": "overlay", "args": "Click to see this product in the video" },
+                "onClick": { "action": "seek", "pause": 5, "args": { "time": "00:02" } }
+              },
+              {
+                "productId": 2,
+                "productName": "Tomato",
+                "startTime": 2,
+                "endTime": 5,
+                "publicId": "docs/tomatoes",
+                "onHover": { "action": "switch", "args": { "publicId": "docs/tomatoes_alternate" } },
+                "onClick": { "action": "goto", "pause": true, "args": { "url": "https://www.example.net/product-two" } }
+              },
+              { "productId": 3, "productName": "Balloons", "publicId": "balloons" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "google-analytics",
+      "group": "Analytics",
+      "title": "Google Analytics",
+      "description": "analytics: true on a page without gtag; check the Console tab.",
+      "config": { "cloudName": "demo", "playerOptions": { "analytics": true }, "source": "sea_turtle", "sourceOptions": {} }
+    },
+    {
+      "id": "cloudinary-analytics",
+      "group": "Analytics",
+      "title": "Cloudinary analytics",
+      "description": "Cloudinary analytics on; each source is one view.",
+      "config": { "cloudName": "demo", "playerOptions": { "cloudinaryAnalytics": true }, "source": "sea_turtle", "sourceOptions": {} }
+    }
+  ]
+}
