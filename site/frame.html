@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Player</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: auto; }
     #player { height: 100%; }
-    /* Each player fills the frame, fluid or not, so the two frames line up in the wipe view. */
-    #player > * { width: 100% !important; height: 100% !important; max-width: none !important; padding-top: 0 !important; }
-    #player video { width: 100%; height: 100%; }
+    /* With no size option, each player fills the frame so the two frames line up in the wipe
+       view. With one, the player keeps its own size so the builds can be compared. */
+    #player.fill > * { width: 100% !important; height: 100% !important; max-width: none !important; padding-top: 0 !important; }
+    #player.fill video { width: 100%; height: 100%; }
   </style>
   <script type="module" src="assets/frame.js"></script>
 </head>

@@ -81,6 +81,8 @@ window.addEventListener('error', ({ error, message }) => log('error', error ?? m
 window.addEventListener('unhandledrejection', ({ reason }) => log('error', 'Unhandled rejection:', reason));
 
 let state = '';
+// Player options that set the player's size; when one is set, the frame does not stretch the player.
+const SIZE_OPTIONS = ['width', 'height', 'fluid', 'aspectRatio', 'aspect_ratio'];
 let created = null;
 // The player API, once created; both builds have `mute()` and `unmute()`.
 let api = null;
@@ -228,6 +230,8 @@ async function start() {
   // the lab's shared play works before anyone clicks inside a frame.
   created.setAttribute('muted', '');
   created.muted = true;
+  const sized = SIZE_OPTIONS.some((key) => key in config.playerOptions);
+  document.getElementById('player').classList.toggle('fill', !sized);
   document.getElementById('player').append(created);
   const player = window.cloudinary.videoPlayer(created, { cloud_name: config.cloudName, ...config.playerOptions });
   api = player;
