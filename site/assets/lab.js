@@ -255,7 +255,7 @@ narrow.addEventListener('change', () => setSidebar(!narrow.matches));
 
 function describeSource(config) {
   if (config.playlist) return `playlist of ${config.playlist.length}`;
-  return typeof config.source === 'string' ? config.source : config.source.publicId;
+  return config.publicId;
 }
 
 function renderScenario() {

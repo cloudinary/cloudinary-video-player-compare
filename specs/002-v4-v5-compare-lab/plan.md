@@ -116,9 +116,11 @@ its document.
 
 ## Scenario configuration
 
-`{ cloudName, playerOptions, source, sourceOptions, playlist?, playlistOptions?, fullBuild? }`. `playlist`
-(array of sources) replaces `source`: the frame calls `player.playlist(playlist,
-playlistOptions)`. No other call is expressible, by design: links are shared.
+`{ cloudName, publicId, ...player options, playlist?, playlistOptions?, fullBuild? }`, flat: every
+field except the three lab fields goes to `cloudinary.videoPlayer()` as is, and the player loads
+`publicId` itself. `playlist` (array of sources) replaces `publicId`: the frame then calls
+`player.playlist(playlist, playlistOptions)`. No other call is expressible, by design: links are
+shared. Old links with `playerOptions`, `source` and `sourceOptions` are converted when read.
 
 ## Quickstart (checks)
 

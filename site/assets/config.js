@@ -4,7 +4,8 @@
 
 export const VERSION = /^\d+\.\d+\.\d+$/;
 const CLOUD_NAME = /^[A-Za-z0-9_-]+$/;
-const FIELDS = ['cloudName', 'playerOptions', 'source', 'sourceOptions', 'playlist', 'playlistOptions', 'fullBuild'];
+// Lab fields; every other field is a player option and goes to both players as is.
+export const LAB_FIELDS = ['playlist', 'playlistOptions', 'fullBuild'];
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -12,6 +13,12 @@ function isPlainObject(value) {
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim() !== '';
+}
+
+/** Old links split the options into `playerOptions`, `source` and `sourceOptions`. */
+function flatten({ playerOptions, source, sourceOptions, ...config }) {
+  const publicId = typeof source === 'string' ? { publicId: source } : source;
+  return { ...playerOptions, ...sourceOptions, ...publicId, ...config };
 }
 
 function isSource(value) {
@@ -29,27 +36,23 @@ export function decodeConfig(text) {
   const binary = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
   const config = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0))));
   if (!isPlainObject(config)) throw new Error('the configuration is not a JSON object');
-  return config;
+  return 'playerOptions' in config || 'sourceOptions' in config ? flatten(config) : config;
 }
 
 /** Returns one message per invalid field, keyed by field name; an empty object when all are valid. */
 export function validateConfig(config) {
   const errors = {};
   if (!isPlainObject(config)) return { config: 'Enter a JSON object.' };
-  const unknown = Object.keys(config).filter((key) => !FIELDS.includes(key));
-  if (unknown.length) errors.config = `Unknown field: ${unknown.join(', ')}. Allowed: ${FIELDS.join(', ')}.`;
   if (!isNonEmptyString(config.cloudName) || !CLOUD_NAME.test(config.cloudName)) {
     errors.cloudName = 'Enter a cloud name: letters, digits, "-" and "_" only.';
   }
-  if (!isPlainObject(config.playerOptions)) errors.playerOptions = 'Enter a JSON object, for example {}.';
-  if (!isPlainObject(config.sourceOptions)) errors.sourceOptions = 'Enter a JSON object, for example {}.';
   if (config.playlist === undefined) {
-    if (!isSource(config.source)) errors.source = 'Enter a public ID or URL, or an object with "publicId".';
+    if (!isNonEmptyString(config.publicId)) errors.publicId = 'Enter a public ID or a URL in "publicId", or give "playlist".';
   } else {
     if (!Array.isArray(config.playlist) || !config.playlist.length || !config.playlist.every(isSource)) {
       errors.playlist = 'Enter a list of sources: public IDs, URLs or objects with "publicId".';
     }
-    if (config.source !== undefined) errors.source = 'Give "source" or "playlist", not both.';
+    if (config.publicId !== undefined) errors.publicId = 'Give "publicId" or "playlist", not both.';
   }
   if (config.playlistOptions !== undefined && !isPlainObject(config.playlistOptions)) {
     errors.playlistOptions = 'Enter a JSON object, for example {}.';

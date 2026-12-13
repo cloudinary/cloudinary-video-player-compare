@@ -2,7 +2,7 @@
 // and accepts a fixed list of commands (specs/002-v4-v5-compare-lab/plan.md "Frame message
 // contract"). The configuration is data: it is decoded, validated and passed to the public
 // factory, never evaluated.
-import { decodeConfig, validateConfig, VERSION } from './config.js';
+import { decodeConfig, LAB_FIELDS, validateConfig, VERSION } from './config.js';
 
 const params = new URLSearchParams(location.search);
 const RUN = Number(params.get('run'));
@@ -210,7 +210,7 @@ async function start() {
 
   watchFiles(base);
   // The host page loads the Google IMA SDK, as the v4 ads example does.
-  if (config.playerOptions.ads) {
+  if (config.ads) {
     await load(Object.assign(document.createElement('script'), { src: IMA_SDK })).catch(() =>
       log('warn', 'The Google IMA SDK did not load, so no ads play. An ad blocker can stop it.'),
     );
@@ -230,10 +230,13 @@ async function start() {
   // the lab's shared play works before anyone clicks inside a frame.
   created.setAttribute('muted', '');
   created.muted = true;
-  const sized = SIZE_OPTIONS.some((key) => key in config.playerOptions);
+  const sized = SIZE_OPTIONS.some((key) => key in config);
   document.getElementById('player').classList.toggle('fill', !sized);
   document.getElementById('player').append(created);
-  const player = window.cloudinary.videoPlayer(created, { cloud_name: config.cloudName, ...config.playerOptions });
+  const { cloudName, playlist, playlistOptions } = config;
+  const options = Object.fromEntries(Object.entries(config).filter(([key]) => key !== 'cloudName' && !LAB_FIELDS.includes(key)));
+  // Flat options: both players read `publicId` and the source options from the player options.
+  const player = window.cloudinary.videoPlayer(created, { cloud_name: cloudName, ...options });
   api = player;
   metric('created');
 
@@ -249,8 +252,7 @@ async function start() {
   }
 
   setState('loading', 'Loading the source');
-  if (config.playlist) player.playlist(config.playlist, config.playlistOptions ?? {});
-  else player.source(config.source, config.sourceOptions);
+  if (playlist) player.playlist(playlist, playlistOptions ?? {});
   sendTime(true);
   setTimeout(() => {
     if (state === 'loading') setState('stalled', `No media after ${NO_MEDIA_MS / 1000} s`);

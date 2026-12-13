@@ -61,3 +61,14 @@
 - Run the workflow once in the new repo (needs the repo and Pages; each step needs the
   maintainer's yes).
 - Offer a Jira ticket draft before the first push.
+
+## 2026-12-13: flat configuration
+
+- The lab configuration is flat: player options, `cloudName` and `publicId` at the top level, as
+  both players accept them in the constructor (v4 splits them itself; v5 reads them as is). Lab
+  fields: `playlist` (instead of `publicId`), `playlistOptions`, `fullBuild`.
+- `publicId`, not `source`: v5's top-level `source` is an options object, and v5 loads only
+  `publicId`; v4 takes either.
+- Old links with `playerOptions`, `source` and `sourceOptions` are converted when read.
+- Unknown fields are no longer refused: they go to both players, which report them.
+- Checked: all 27 scenarios settle on both sides; the top-level transformation applies in both.

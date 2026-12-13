@@ -169,7 +169,7 @@
             <textarea class="input mono" id="config-text" spellcheck="false" autocomplete="off" aria-describedby="config-help config-errors" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
           </div>
           <div class="config-side">
-            <p id="config-help">JSON only. Fields: <code>cloudName</code>, <code>playerOptions</code>, <code>source</code> or <code>playlist</code>, <code>sourceOptions</code>, <code>playlistOptions</code>, <code>fullBuild</code>. Both players get the same configuration.</p>
+            <p id="config-help">JSON only. Player options go at the top level, with <code>cloudName</code> and <code>publicId</code>. Lab fields: <code>playlist</code> (instead of <code>publicId</code>), <code>playlistOptions</code>, <code>fullBuild</code>. Both players get the same configuration.</p>
             <div id="config-errors" class="config-errors" aria-live="polite"></div>
             <div class="button-row">
               <button class="btn btn-primary" id="config-run" type="button" data-icon="play">Run <kbd>⌘↵</kbd></button>
