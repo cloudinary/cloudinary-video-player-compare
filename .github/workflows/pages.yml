@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       v5_ref:
-        description: Branch, tag or commit of the player repo to build as v5 (default: the published alpha tag)
+        description: Branch, tag or commit of the player repo to build as v5
         required: true
         default: v5.0.0-alpha.1
   push:
