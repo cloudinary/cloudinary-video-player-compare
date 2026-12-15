@@ -24,7 +24,7 @@ This repo is temporary: it exists until v5 ships.
 The workflow `.github/workflows/pages.yml` runs nightly, on demand, and on each push to `main`. It:
 
 1. checks out `cloudinary/cloudinary-video-player` at the v5 ref (default
-   `VIDEO-21423-v5-features`) and builds it (`npm ci --ignore-scripts && npm run build`);
+   `v5.0.0-alpha.1`) and builds it (`npm ci --ignore-scripts && npm run build`);
 2. runs `scripts/build.mjs`, which assembles `_site/`:
    - `site/` (the lab),
    - `v5/` (the v5 `dist/` folder, unchanged),
@@ -45,7 +45,7 @@ Needs Node 24 and a checkout of the player repo at the v5 ref, built with
 
 ```bash
 node scripts/build.mjs \
-  --v5-dist <v5 checkout>/dist --v5-repo <v5 checkout> --v5-ref VIDEO-21423-v5-features
+  --v5-dist <v5 checkout>/dist --v5-repo <v5 checkout> --v5-ref v5.0.0-alpha.1
 node scripts/serve.mjs --port 8765
 ```
 

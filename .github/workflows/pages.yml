@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       v5_ref:
-        description: Branch, tag or commit of the player repo to build as v5
+        description: Branch, tag or commit of the player repo to build as v5 (default: the published alpha tag)
         required: true
-        default: VIDEO-21423-v5-features
+        default: v5.0.0-alpha.1
   push:
     branches: [main]
 
@@ -25,7 +25,7 @@ concurrency:
 
 env:
   PLAYER_REPO: cloudinary/cloudinary-video-player
-  V5_REF: ${{ inputs.v5_ref || 'VIDEO-21423-v5-features' }}
+  V5_REF: ${{ inputs.v5_ref || 'v5.0.0-alpha.1' }}
 
 jobs:
   build:
