@@ -72,3 +72,19 @@
 - Old links with `playerOptions`, `source` and `sourceOptions` are converted when read.
 - Unknown fields are no longer refused: they go to both players, which report them.
 - Checked: all 27 scenarios settle on both sides; the top-level transformation applies in both.
+
+## 2026-12-23: QA blitz findings (VIDEO-21618)
+
+- **v4 played no ads: a race in v4, not the lab's sandbox.** v4 loads its ads plugin on demand. When the source
+  starts to load first, the plugin misses its `loadstart`, logs "initialized too late" and plays no ad. It also
+  happens on a plain page, but not each time: one run each, 4.1.8 failed with `.source()` and played with `publicId`
+  in the constructor; 4.1.7 failed with both. The v4 frame now loads the source again when the plugin is ready.
+  Side effect: v4 counts `loadstart` and `loadedmetadata` twice in the ads scenario, so these rows can say
+  "Count differs"; that is the lab, not the player.
+- **Google Analytics:** the frame defines `gtag` and lists the hits in the Events tab (group `gtag`). Nothing goes
+  to Google. This replaces the "Expected, not bugs" note of 2026-12-10.
+- **Sync** shows its tolerance (±0.5 s) beside the switch, from the constant that the sync uses.
+- The captions label is "English", as in the v4 examples; Shoppable is marked as v4 only.
+- Checked in Chrome and Firefox (one run in Firefox): ads start on both sides in 3 of 3 runs with shared play, and on v4 with a click on its own big
+  play button (Chrome); hits on both sides; 390 px width with no sideways scroll (Chrome). Not checked: Safari.
+- Found, not changed: v5 sends the hit `Player Load`; v4.1.8 does not send it in the lab.

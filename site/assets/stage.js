@@ -189,6 +189,8 @@ export function createStage(actions) {
     both('mute', !allMuted());
   }
 
+  $('sync-tolerance').textContent = `±${SYNC_TOLERANCE_S} s`;
+  $('sync-field').title = `Mirror play, pause, seek and speed between the players (S). The positions can differ by up to ${SYNC_TOLERANCE_S} s, so the same moment can show different frames.`;
   play.addEventListener('click', togglePlay);
   mute.addEventListener('click', toggleMute);
   rate.addEventListener('change', () => both('rate', Number(rate.value)));

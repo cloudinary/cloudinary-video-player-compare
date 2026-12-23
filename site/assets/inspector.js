@@ -133,7 +133,7 @@ export function createInspector(actions) {
     lanes.setAttribute('role', 'img');
     lanes.setAttribute(
       'aria-label',
-      `Event timeline over ${span} s: v4 ${store.sides.v4.events.length} events, v5 ${store.sides.v5.events.length} events. Lines are media events, diamonds are player events. The table below lists them.`,
+      `Event timeline over ${span} s: v4 ${store.sides.v4.events.length} events, v5 ${store.sides.v5.events.length} events. Lines are media events and Google Analytics hits, diamonds are player events. The table below lists them.`,
     );
   }
 

@@ -202,7 +202,7 @@
         "publicId": "video-player/stubhub",
         "textTracks": {
           "captions": {
-            "label": "English captions",
+            "label": "English",
             "language": "en",
             "default": true,
             "url": "https://res.cloudinary.com/demo/raw/upload/v1636972013/video-player/vtt/Meetup_english.vtt"
@@ -387,8 +387,8 @@
     {
       "id": "shoppable",
       "group": "Ads and shoppable",
-      "title": "Shoppable video",
-      "description": "A product bar that opens on play, with hotspots and hover actions.",
+      "title": "Shoppable video (v4 only)",
+      "description": "v4 only, removed in v5: a product bar that opens on play, with hotspots and hover actions.",
       "config": {
         "cloudName": "demo",
         "publicId": "snow_horses",
@@ -467,7 +467,7 @@
       "id": "google-analytics",
       "group": "Analytics",
       "title": "Google Analytics",
-      "description": "analytics: true on a page without gtag; check the Console tab.",
+      "description": "analytics: true on a page with gtag; the Events tab lists the hits of each player. The lab sends none to Google.",
       "config": {
         "cloudName": "demo",
         "publicId": "sea_turtle",

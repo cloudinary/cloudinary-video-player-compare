@@ -94,9 +94,9 @@
           </select>
           <button class="icon-btn" id="mute" type="button" data-icon="muted" aria-pressed="true" aria-label="Mute both" aria-keyshortcuts="M" title="Mute both (M)"></button>
           <span class="divider" aria-hidden="true"></span>
-          <label class="switch" title="Mirror play, pause, seek and speed between the players (S)">
+          <label class="switch" id="sync-field">
             <input id="sync" type="checkbox" role="switch" checked aria-keyshortcuts="S">
-            <span>Sync</span>
+            <span>Sync <span class="tolerance mono" id="sync-tolerance"></span></span>
           </label>
           <output class="drift mono" id="drift" title="Position of v5 minus position of v4">Δ —</output>
           <span class="divider" aria-hidden="true"></span>

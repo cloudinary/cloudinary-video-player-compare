@@ -78,7 +78,7 @@ is `"null"` for both frames, so it cannot tell them apart).
 | kind | Fields | When |
 |------|--------|------|
 | `state` | `state`: `loading`, `ready`, `playing`, `paused`, `ended`, `error`, `stalled`; `text` | on change |
-| `event` | `name`, `group` (`media` or `player`), `at` | each event; `timeupdate` and `progress` are counted by the parent, not drawn |
+| `event` | `name`, `group` (`media`, `player` or `gtag`), `at` | each event; `timeupdate` and `progress` are counted by the parent, not drawn |
 | `time` | `currentTime`, `duration`, `paused`, `ended`, `rate`, `muted` | before each media event; for `timeupdate`, at most 4 per second |
 | `metric` | `name` (`script`, `created`, `metadata`, `firstFrame`, `playStart`), `ms` | once each; `ms` from the frame start, except `playStart`: from the first `play` to the first `playing` |
 | `log` | `level` (`error`, `warn`), `message`, `at` | player errors, window errors, rejections, `console.error` and `console.warn` |

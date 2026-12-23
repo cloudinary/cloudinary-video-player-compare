@@ -5,6 +5,7 @@
 export const SIDES = ['v4', 'v5'];
 // Counted in the Events table, not drawn on the lanes: they arrive several times a second.
 export const COUNT_ONLY = new Set(['timeupdate', 'progress']);
+const EVENT_GROUPS = new Set(['media', 'player', 'gtag']);
 const MAX_DRAWN_EVENTS = 2000;
 
 export function newSide() {
@@ -61,7 +62,7 @@ export function applyMessage(side, data) {
       return true;
     case 'event': {
       const name = String(data.name);
-      const group = data.group === 'player' ? 'player' : 'media';
+      const group = EVENT_GROUPS.has(data.group) ? data.group : 'media';
       const at = Number(data.at);
       const key = `${group}:${name}`;
       const entry = side.byName.get(key) ?? { name, group, count: 0, first: at };

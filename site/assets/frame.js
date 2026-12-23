@@ -9,6 +9,7 @@ const RUN = Number(params.get('run'));
 const NO_MEDIA_MS = 15_000;
 const TIME_INTERVAL_MS = 250;
 const FILES_DELAY_MS = 300;
+const ADS_PLUGIN_MS = 10_000;
 const MAX_TEXT = 400;
 const COUNTED = /\.(m?js|css|woff2?)(\?|$)/;
 const IMA_SDK = 'https://imasdk.googleapis.com/js/sdkloader/ima3.js';
@@ -201,6 +202,18 @@ function load(element) {
   });
 }
 
+// v4 loads its ads plugin on demand. When the source starts to load first, the plugin misses its `loadstart`: it logs
+// "initialized too late" and plays no ad (a v4 race, also on a plain page). Loading the source again gives it one.
+function reloadForAds(player) {
+  const started = performance.now();
+  const timer = setInterval(() => {
+    // `ima` is a function until the plugin runs, then its controller.
+    const ready = typeof player.videojs?.ima === 'object';
+    if (ready) player.videojs.load();
+    if (ready || performance.now() - started > ADS_PLUGIN_MS) clearInterval(timer);
+  }, 50);
+}
+
 async function start() {
   setState('loading', 'Loading the player');
   const base = baseUrl(params.get('ver'));
@@ -214,6 +227,12 @@ async function start() {
     await load(Object.assign(document.createElement('script'), { src: IMA_SDK })).catch(() =>
       log('warn', 'The Google IMA SDK did not load, so no ads play. An ad blocker can stop it.'),
     );
+  }
+  // The host page defines Google's `gtag`; the players only call it. No Google script: the hits go to the lab.
+  if (config.analytics) {
+    window.gtag = (command, action) => {
+      if (command === 'event') send('event', { name: action, group: 'gtag', at: now() });
+    };
   }
   // `crossOrigin` keeps script errors readable in this opaque-origin frame.
   await Promise.all([
@@ -239,6 +258,7 @@ async function start() {
   const player = window.cloudinary.videoPlayer(created, { cloud_name: cloudName, ...options });
   api = player;
   metric('created');
+  if (config.ads && params.get('ver') !== 'v5') reloadForAds(player);
 
   for (const type of PLAYER_EVENTS) {
     player.on(type, (event) => {
