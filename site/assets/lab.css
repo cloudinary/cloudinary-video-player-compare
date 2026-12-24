@@ -610,6 +610,7 @@ input[type="range"] {
 .seek { flex: 1; min-width: 120px; }
 .drift { min-width: 10ch; color: var(--fg-muted); }
 .drift[data-level="warn"] { color: var(--warning); }
+.tolerance { color: var(--fg-muted); }
 .divider { width: 1px; height: 16px; background: var(--border); }
 
 /* ---------- Inspector ---------- */
